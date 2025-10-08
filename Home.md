@@ -1,17 +1,29 @@
-# AI Avatar Chatbot - 404 Found Path Documentation
-
 # Trust-Building AI Avatar Conversations (DECO3801)
 
-**Goal:** Empathetic, trauma-informed AI chat for youth justice using 3D avatars (Adam/Eve), safety-first design, and grounded answers via RAG.
+Empathetic, trauma-informed AI chatbot for Youth Justice — blending human-like 3D avatars (Adam/Eve) and grounded, context-aware AI conversations.
 
-**Stack:** Next.js (React), Supabase (Postgres + RLS + Realtime), OpenAI (GPT-4o + text-embedding-3-small), Ready Player Me avatars, Vercel deploy.
+**Core Vision**
+- Build *trust-based* conversational AI for vulnerable youth.
+- Ensure *safety-first* response design.
+- Maintain *ethical, private, and culturally appropriate* interactions.
 
-## What’s here
-- **Getting Started:** Quickstart, local dev, envs & secrets
-- **Architecture:** System overview, data model, RAG, safety pipeline
-- **APIs:** Chat, Conversations, Avatars, CSV ingest/backfill, RAG Debug
-- **Frontend:** Avatar Builder, Chat Interface
-- **Operations:** Deployments, troubleshooting, releases
-- **Governance:** Security, accessibility, ethics
-- **Roadmap:** Milestones, ADRs
+**Stack Overview**
+- **Frontend:** Next.js, TailwindCSS, React Three Fiber
+- **Backend:** Next.js API Routes
+- **Database:** Supabase (Postgres + RLS + Realtime)
+- **AI Services:** OpenAI (GPT-4o + text-embedding-3-small)
+- **Avatars:** Ready Player Me (GLB 3D models)
+- **Deployment:** Vercel
+
+**Wiki Map**
+- [Quickstart](Quickstart)
+- [Architecture Overview](System-Overview)
+- [RAG Pipeline](RAG-Pipeline)
+- [Safety & Risk Pipeline](Safety-and-Risk-Pipeline)
+- [APIs](API-Chat)
+- [Frontend Modules](Frontend-Avatar-Builder)
+- [Deployments](Deployments)
+- [Governance & Ethics](Ethical-Guidelines)
+- [Roadmap](Roadmap)
+
 
