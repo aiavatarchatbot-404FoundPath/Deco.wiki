@@ -1,4 +1,4 @@
-# 12P — Avatar Chatbot Wiki
+# AI Avatar Chatbot - 404 Found Path Documentation
 
 Welcome to the documentation wiki for the 12P avatar chatbot. This wiki covers local setup, architecture, core components, the Ready Player Me integration, deployment and troubleshooting.
 
