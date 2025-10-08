@@ -1,6 +1,6 @@
 # Trust-Building AI Avatar Conversations (DECO3801)
 
-Empathetic, trauma-informed AI chatbot for Youth Justice — blending human-like 3D avatars (Adam/Eve) and grounded, context-aware AI conversations.
+Empathetic, trauma-informed AI chatbot for Youth Justice - blending human-like 3D avatars (Adam/Eve) and grounded, context-aware AI conversations.
 
 **Core Vision**
 - Build *trust-based* conversational AI for vulnerable youth.
@@ -11,7 +11,7 @@ Empathetic, trauma-informed AI chatbot for Youth Justice — blending human-like
 - **Frontend:** Next.js, TailwindCSS, React Three Fiber
 - **Backend:** Next.js API Routes
 - **Database:** Supabase (Postgres + RLS + Realtime)
-- **AI Services:** OpenAI (GPT-4o + text-embedding-3-small)
+- **AI Services:** OpenAI (GPT-4o mini + text-embedding-3-small)
 - **Avatars:** Ready Player Me (GLB 3D models)
 - **Deployment:** Vercel
 
