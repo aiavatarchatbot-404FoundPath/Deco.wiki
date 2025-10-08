@@ -1,3 +1,5 @@
+> 🔙 Return to [Project README](https://github.com/aiavatarchatbot-404FoundPath/Deco)
+
 # Trust-Building AI Avatar Conversations (DECO3801)
 
 Empathetic, trauma-informed AI chatbot for Youth Justice - blending human-like 3D avatars (Adam/Eve) and grounded, context-aware AI conversations.
