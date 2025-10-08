@@ -10,3 +10,15 @@
 ```bash
 git clone https://github.com/aiavatarchatbot-404FoundPath/Deco.git
 cd Deco
+
+## 2) Install & run
+pnpm i
+cp .env.example .env.local   # fill keys
+pnpm dev
+
+
+## 3) Smoke test
+
+Open http://localhost:3000
+Load /avatarbuilder → create/select an avatar
+Start chat → send a message → expect assistant reply
