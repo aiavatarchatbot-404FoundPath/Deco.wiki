@@ -1,15 +1,17 @@
 # AI Avatar Chatbot - 404 Found Path Documentation
 
-Welcome to the documentation wiki for the 12P avatar chatbot. This wiki covers local setup, architecture, core components, the Ready Player Me integration, deployment and troubleshooting.
+# Trust-Building AI Avatar Conversations (DECO3801)
 
-Quick links:
-- [[Getting Started|Local-Development]]
-- [[Architecture]]
-- [[Components]]
-- [[Ready Player Me]]
-- [[Deployment]]
-- [[Troubleshooting]]
-- [[FAQ]]
-- [[Contributing]]
+**Goal:** Empathetic, trauma-informed AI chat for youth justice using 3D avatars (Adam/Eve), safety-first design, and grounded answers via RAG.
 
-If you are new, start with [[Local-Development]]. For an overview of project goals and context, see [[Project Overview]].
+**Stack:** Next.js (React), Supabase (Postgres + RLS + Realtime), OpenAI (GPT-4o + text-embedding-3-small), Ready Player Me avatars, Vercel deploy.
+
+## What’s here
+- **Getting Started:** Quickstart, local dev, envs & secrets
+- **Architecture:** System overview, data model, RAG, safety pipeline
+- **APIs:** Chat, Conversations, Avatars, CSV ingest/backfill, RAG Debug
+- **Frontend:** Avatar Builder, Chat Interface
+- **Operations:** Deployments, troubleshooting, releases
+- **Governance:** Security, accessibility, ethics
+- **Roadmap:** Milestones, ADRs
+
