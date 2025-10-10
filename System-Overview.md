@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**Deco** is an AI avatar chatbot platform built for real-time, safe, and modular conversations. It combines Supabase for backend infrastructure with modern full-stack tools to deliver an interactive and ethical conversational experience. The platform enables users to create personalized AI avatars that engage in natural dialogue while maintaining safety and content moderation standards.
+The AI avatar chatbot platform built for real-time, safe and modular conversations. It combines Supabase for backend infrastructure with modern full-stack tools to deliver an interactive and ethical conversational experience. The platform enables users to create personalized AI avatars that engage in natural dialogue while maintaining safety and content moderation standards.
 
 ## High-Level Architecture
 
@@ -23,8 +23,6 @@ graph LR
     G --> J[Auth]
     G --> K[Database]
 ```
-
-**User** → **Frontend (Next.js + Avatar UI)** → **API routes (chat, avatar, safety)** → **Supabase (storage/auth/db) + OpenAI API**
 
 ## Key Components
 
@@ -96,16 +94,6 @@ External integrations extend Deco's capabilities:
   - Built-in analytics and monitoring tools
 
 These integrations reduce development complexity and leverage best-in-class services for avatar creation and infrastructure management.
-
-## Architecture Strengths
-
-Deco's architecture delivers several key advantages:
-
-- **Modularity**: Each component (frontend, API, database, AI) is loosely coupled, enabling independent development, testing, and scaling. New features can be added without disrupting existing functionality.
-- **Real-time Chat**: Supabase real-time subscriptions and optimized API routes provide instant message delivery and responsive user experiences.
-- **Ethical/Safety Mid-Layer**: The dedicated safety pipeline acts as a gatekeeper, filtering content before AI processing and validating responses before delivery. This ensures conversations remain appropriate and aligned with community guidelines.
-- **Easy Deployment**: Vercel integration enables continuous deployment with zero configuration. Code changes automatically trigger builds and deployments, with instant rollbacks if issues arise.
-- **Scalability**: Serverless architecture and managed services (Supabase, Vercel) automatically scale to handle varying loads without manual infrastructure management.
 
 ## Related Documentation
 
