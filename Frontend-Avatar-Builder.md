@@ -42,38 +42,19 @@ User Access → Avatar Builder UI → Customize Avatar → Preview Changes → S
 
 ```mermaid
 graph LR
-    %% User starts the avatar builder journey
     A[User] --> B[Avatar Builder UI]
-    
-    %% Base model selection
     B --> C[Base Selection]
-    C -->|Choose Adam or Eve| D[Customization Panel]
-    
-    %% Customize avatar appearance
-    D -->|Adjust appearance outfits colors| E[3D Preview]
-    
-    %% View real-time changes
-    E -->|View real-time changes| F[Save Avatar]
-    
-    %% Decide user type for storage
-    F --> G{User Type?}
-    G -->|Anonymous| H[/api/temp-avatars]
-    G -->|Logged In| I[profiles.rpm_companion_url]
-    
-    %% Both paths lead to chat
+    C --> D[Customization Panel]
+    D --> E[3D Preview]
+    E --> F[Save Avatar]
+    F --> G[User Type?]
+    G --> H[Anonymous - /api/temp-avatars]
+    G --> I[Logged In - profiles.rpm_companion_url]
     H --> J[Start Chat with Avatar]
     I --> J
-    
-    %% Apply styling for clarity
-    classDef userNode fill:#e1f5ff,stroke:#0066cc,stroke-width:2px
-    classDef processNode fill:#fff4e6,stroke:#ff9800,stroke-width:2px
-    classDef storageNode fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
-    classDef decisionNode fill:#ffebee,stroke:#f44336,stroke-width:2px
-    
-    class A,J userNode
-    class B,C,D,E,F processNode
-    class H,I storageNode
-    class G decisionNode
+
+    %% Note: For GitHub Wiki Mermaid, avoid advanced styled nodes. Use basic [] nodes for portability.
+
 ```
 
 ## Integration Points
