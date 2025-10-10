@@ -1,11 +1,8 @@
 # Environments and Secrets
-
 ## Introduction
-
 This page provides guidance on managing environment variables and secrets for the Deco project. Proper configuration of environment variables is essential for both local development and production deployments. This guide covers how to securely store API keys, database credentials, and other sensitive configuration data while keeping your application secure across different environments.
 
 ## Environment Variables Overview
-
 The following table lists the key environment variables used in the Deco project:
 
 | Variable Name | Required | Description | Example |
@@ -14,17 +11,13 @@ The following table lists the key environment variables used in the Deco project
 | `NEXTAUTH_URL` | Yes | Base URL for authentication callbacks | `http://localhost:3000` |
 | `NEXTAUTH_SECRET` | Yes | Secret key for NextAuth.js session encryption | `your-secret-here` |
 | `OPENAI_API_KEY` | Yes | API key for OpenAI services | `sk-...` |
-| `GOOGLE_CLIENT_ID` | No | OAuth client ID for Google authentication | `123456789.apps.googleusercontent.com` |
-| `GOOGLE_CLIENT_SECRET` | No | OAuth client secret for Google authentication | `GOCSPX-...` |
-| `STRIPE_SECRET_KEY` | No | Stripe API key for payment processing | `sk_test_...` |
-| `STRIPE_WEBHOOK_SECRET` | No | Stripe webhook signing secret | `whsec_...` |
+| `SUPABASE_URL` | Yes | Supabase project URL | `https://xxxxx.supabase.co` |
+| `SUPABASE_ANON_KEY` | Yes | Supabase anonymous key | `eyJhbGciOi...` |
 | `NODE_ENV` | Yes | Application environment mode | `development`, `production`, `test` |
 | `PORT` | No | Server port (defaults to 3000) | `3000` |
 
 ## Local Development Setup
-
 ### Using `.env.local`
-
 For local development, environment variables should be stored in a `.env.local` file at the root of your project:
 
 1. **Copy from the example file:**
@@ -44,23 +37,22 @@ For local development, environment variables should be stored in a `.env.local` 
    # API Keys
    OPENAI_API_KEY="your-openai-api-key"
    
-   # Optional OAuth
-   GOOGLE_CLIENT_ID="your-google-client-id"
-   GOOGLE_CLIENT_SECRET="your-google-client-secret"
+   # Supabase
+   SUPABASE_URL="https://xxxxx.supabase.co"
+   SUPABASE_ANON_KEY="your-supabase-anon-key"
    ```
 
 3. **Important:** The `.env.local` file should **never** be committed to version control. It is automatically excluded via `.gitignore`.
 
 ### Environment File Priority
-
 Next.js loads environment variables in the following priority order:
+
 - `.env.local` (highest priority, loaded in all environments except test)
 - `.env.development` (loaded in development mode)
 - `.env.production` (loaded in production mode)
 - `.env` (loaded in all environments)
 
 ## Deployment: Setting Secrets in Vercel
-
 For production deployments on Vercel, follow these steps to configure environment variables:
 
 1. **Navigate to your project** on the Vercel dashboard
@@ -76,7 +68,6 @@ For production deployments on Vercel, follow these steps to configure environmen
 5. **Redeploy** your application to apply the new environment variables
 
 ### Vercel CLI
-
 You can also manage environment variables using the Vercel CLI:
 
 ```bash
@@ -91,7 +82,6 @@ vercel env ls
 ```
 
 ## Security Best Practices
-
 Follow these security guidelines to protect sensitive information:
 
 ### Never Commit Secrets
@@ -118,11 +108,9 @@ Follow these security guidelines to protect sensitive information:
 - Use environment-specific keys (never reuse production keys in development)
 
 ## Troubleshooting
-
 ### Common Issues
 
 **Problem: Environment variables are undefined in the application**
-
 - **Solution:** 
   - Ensure `.env.local` exists in the project root
   - Restart your development server after adding new variables
@@ -130,14 +118,12 @@ Follow these security guidelines to protect sensitive information:
   - For client-side variables in Next.js, prefix with `NEXT_PUBLIC_`
 
 **Problem: Changes to environment variables don't take effect**
-
 - **Solution:**
   - Restart the development server: `npm run dev`
   - For Vercel deployments, trigger a new deployment after updating variables
   - Clear Next.js cache: `rm -rf .next`
 
 **Problem: Database connection fails**
-
 - **Solution:**
   - Verify `DATABASE_URL` format is correct
   - Check database server is running
@@ -145,14 +131,12 @@ Follow these security guidelines to protect sensitive information:
   - Test connection string independently
 
 **Problem: Authentication errors**
-
 - **Solution:**
   - Verify `NEXTAUTH_URL` matches your actual URL
   - Ensure `NEXTAUTH_SECRET` is set and properly generated
   - Check OAuth redirect URIs match in provider settings
 
 **Problem: "Module not found" or build errors after adding env variables**
-
 - **Solution:**
   - Ensure no syntax errors in `.env.local`
   - Don't use quotes around multi-word values unless necessary
@@ -160,20 +144,20 @@ Follow these security guidelines to protect sensitive information:
   - Each variable should be on its own line
 
 ### Debugging Tips
-
 ```javascript
 // Check if environment variables are loaded (server-side only)
 console.log('Environment check:', {
   nodeEnv: process.env.NODE_ENV,
   hasDatabase: !!process.env.DATABASE_URL,
   hasOpenAI: !!process.env.OPENAI_API_KEY,
+  hasSupabaseUrl: !!process.env.SUPABASE_URL,
+  hasSupabaseKey: !!process.env.SUPABASE_ANON_KEY,
 });
 ```
 
 **Warning:** Never log actual secret values, only check their presence using `!!`.
 
 ## Further Reading
-
 For more information on related topics, see:
 
 - **[Quickstart](Quickstart)** - Get started with Deco quickly
@@ -182,5 +166,4 @@ For more information on related topics, see:
 - **[Contributing](Contributing)** - Guidelines for contributing to the project
 
 ---
-
 **Need help?** If you encounter issues not covered here, please open an issue on GitHub or reach out to the team.
