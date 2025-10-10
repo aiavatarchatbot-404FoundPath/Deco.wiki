@@ -1,6 +1,6 @@
 # Quickstart Guide
 
-> **Important**: Full backend setup is already handled. This guide helps you quickly run Deco locally and optionally deploy to Vercel.
+> **Important**: Full backend setup is already handled. This guide helps you quickly run this project locally and optionally deploy to Vercel.
 
 ## Prerequisites
 
