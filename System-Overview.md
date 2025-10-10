@@ -2,7 +2,7 @@
 
 ## High-Level Architecture
 
-The following diagram illustrates the core data flow through Deco's system:
+The following diagram illustrates the core data flow through the AI Avatar Chatbot's system:
 
 ```mermaid
 graph LR
@@ -31,32 +31,32 @@ The frontend layer provides an immersive user experience through:
 - **3D UI Components**: Real-time avatar visualization and animation during conversations
 - **Responsive Design**: Mobile-first approach ensuring accessibility across devices
 
-The frontend communicates with backend API routes to fetch avatar configurations, send messages, and receive AI responses. It handles real-time updates through WebSocket connections and manages local state for smooth user interactions.
+The frontend communicates with backend API routes to fetch avatar configurations, send messages and receive AI responses. It handles real-time updates through WebSocket connections and manages local state for smooth user interactions.
 
 ### 2. Backend/API (Next.js API, Safety/RAG/Logging)
 
 The backend infrastructure is built on Next.js API routes, providing:
 
-- **Chat API**: Manages conversation flow, message routing, and response generation
-- **Avatar API**: Handles avatar creation, customization, and retrieval operations
+- **Chat API**: Manages conversation flow, message routing and response generation
+- **Avatar API**: Handles avatar creation, customization and retrieval operations
 - **Safety Pipeline**: Content moderation layer that filters harmful content before and after AI processing
 - **RAG Pipeline**: Retrieval-Augmented Generation system that enhances responses with contextual knowledge
-- **Logging & Monitoring**: Comprehensive tracking of interactions, errors, and system performance
+- **Logging & Monitoring**: Comprehensive tracking of interactions, errors and system performance
 
-API routes serve as the middleware layer, orchestrating communication between the frontend, database, and external AI services. Each route implements authentication checks and rate limiting to ensure secure and reliable operations.
+API routes serve as the middleware layer, orchestrating communication between the frontend, database and external AI services. Each route implements authentication checks and rate limiting to ensure secure and reliable operations.
 
 ### 3. Database + Auth (Supabase, RLS, Messages, Avatars, Conversations)
 
 Supabase provides a robust data layer with:
 
-- **PostgreSQL Database**: Stores all persistent data including user profiles, avatars, conversations, and messages
+- **PostgreSQL Database**: Stores all persistent data including user profiles, avatars, conversations and messages
 - **Row-Level Security (RLS)**: Ensures users can only access their own data through policy-based permissions
 - **Real-time Subscriptions**: Enables live updates for active conversations without polling
-- **Authentication System**: Handles user registration, login, session management, and OAuth integrations
+- **Authentication System**: Handles user registration, login, session management and OAuth integrations
 
 Key tables include:
 - **users**: User profiles and preferences
-- **avatars**: Avatar configurations, personalities, and visual settings
+- **avatars**: Avatar configurations, personalities and visual settings
 - **conversations**: Chat session metadata and participant information
 - **messages**: Individual message records with timestamps and content
 
@@ -76,7 +76,7 @@ The RAG pipeline significantly improves response quality by grounding AI outputs
 
 ### 5. Integrations (Ready Player Me Avatars, Vercel Deploy)
 
-External integrations extend Deco's capabilities:
+External integrations extend our web application's capabilities:
 
 - **Ready Player Me**: Third-party avatar creation service providing:
   - Professional-quality 3D avatar models
