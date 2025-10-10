@@ -1,14 +1,12 @@
 # Quickstart Guide
 
-> **Important**: This guide helps you set up and run **this specific Deco project**. You are working with the existing Deco codebase and infrastructure, not creating a new independent project.
+> **Important**: Full backend setup is already handled. This guide helps you quickly run Deco locally and optionally deploy to Vercel.
 
 ## Prerequisites
 
-Before you begin, ensure you have the following:
+Before you begin, ensure you have:
 
 - **Node.js 18+** with npm or pnpm installed
-- **Supabase project** with tables and Row Level Security (RLS) configured
-- **OpenAI API key** for AI functionality
 - **Vercel account** (optional, for deployment)
 
 ## Set Up and Run Deco
@@ -32,51 +30,22 @@ npm install
 pnpm install
 ```
 
-### 3. Setup Supabase Tables & RLS
+### 3. Configure Environment Variables
 
-Create the required tables in your Supabase project:
-
-```sql
--- Example table structure (adjust based on your needs)
-CREATE TABLE profiles (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  user_id UUID REFERENCES auth.users(id),
-  username TEXT UNIQUE,
-  avatar_url TEXT,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
--- Enable Row Level Security
-ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
-
--- Create RLS policies
-CREATE POLICY "Users can view own profile" ON profiles
-  FOR SELECT USING (auth.uid() = user_id);
-
-CREATE POLICY "Users can update own profile" ON profiles
-  FOR UPDATE USING (auth.uid() = user_id);
-```
-
-### 4. Configure Environment Variables for Deco
-
-Create a `.env.local` file in the project root:
+Copy the example environment file:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Update the environment variables with your credentials:
+Update `.env.local` with your keys:
+- Supabase URL and API keys
+- OpenAI API key
+- NextAuth secret and URL
 
-| Variable | Description | Example |
-|----------|-------------|---------|  
-| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL | `https://your-project.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...` |
-| `OPENAI_API_KEY` | Your OpenAI API key | `sk-...` |
-| `NEXTAUTH_SECRET` | Random string for NextAuth | `your-secret-key` |
-| `NEXTAUTH_URL` | Your app URL | `http://localhost:3000` |
+Refer to `.env.example` for all required variables.
 
-### 5. Start the Deco Development Server
+### 4. Start the Development Server
 
 ```bash
 # Using npm
@@ -86,74 +55,73 @@ npm run dev
 pnpm dev
 ```
 
-The Deco app will be available at `http://localhost:3000`
+The app will be available at `http://localhost:3000`
 
-### 6. Optional: Deploy Deco to Vercel
+### 5. Optional: Deploy to Vercel
 
 ```bash
 # Install Vercel CLI
 npm i -g vercel
 
-# Deploy from the Deco project directory
+# Deploy from project directory
 vercel
 
 # Follow the prompts to configure your deployment
 ```
 
-## Deco Setup Flowchart
+Remember to add your environment variables in Vercel's project settings.
+
+## Setup Flowchart
 
 ```mermaid
 flowchart TD
-    A[Start] --> B[Clone Deco Repository]
+    A[Start] --> B[Clone Repository]
     B --> C[Install Dependencies]
-    C --> D[Setup Supabase Tables & RLS]
-    D --> E[Configure Environment Variables]
-    E --> F[Start Deco Dev Server]
-    F --> G{Ready to deploy?}
-    G -->|Yes| H[Deploy Deco to Vercel]
-    G -->|No| I[Continue Local Development]
-    H --> J[Deco Running in Production!]
-    I --> J
+    C --> D[Copy & Update .env File]
+    D --> E[Run Locally: npm run dev]
+    E --> F{Deploy to Vercel?}
+    F -->|Yes| G[vercel deploy]
+    F -->|No| H[Continue Local Development]
+    G --> I[App Running!]
+    H --> I
 ```
 
 ## Troubleshooting
 
-### Common npm/pnpm Errors
+### npm/pnpm Install Issues
 
-- **"Module not found" errors**: Try deleting `node_modules` and `package-lock.json`, then reinstall
+- **"Module not found" errors**: Delete `node_modules` and reinstall
   ```bash
   rm -rf node_modules package-lock.json
   npm install
   ```
 
-- **Permission errors on macOS/Linux**: Use `sudo` or configure npm to use a different directory
+- **Permission errors on macOS/Linux**: Configure npm prefix
   ```bash
   npm config set prefix ~/.npm-global
   ```
 
-- **Node version conflicts**: Use nvm to manage Node.js versions
+- **Node version conflicts**: Use nvm to manage versions
   ```bash
   nvm install 18
   nvm use 18
   ```
 
-### Supabase Authentication & Setup Issues
+### Dev Server Issues
 
-- **RLS policies not working**: Ensure you've enabled RLS on all tables and created appropriate policies
-- **Connection refused**: Check your Supabase URL and API keys in `.env.local`
-- **Authentication errors**: Verify your JWT secret matches between Supabase and your app
-- **Missing tables**: Run the SQL commands from step 3 in your Supabase SQL editor
+- **Port already in use**: Kill the process using port 3000 or specify a different port
+  ```bash
+  npm run dev -- -p 3001
+  ```
 
-### Environment Variable Issues
+- **Environment variables not loading**: Ensure `.env.local` is in the project root and restart the dev server
 
-- **Variables not loading**: Ensure `.env.local` is in the project root and restart your dev server
-- **API key errors**: Double-check your OpenAI API key has sufficient credits and permissions
-- **CORS errors**: Verify your Supabase project settings allow requests from your domain
+- **Build errors**: Check Node.js version compatibility and ensure all dependencies are installed
 
 ## Next Steps
 
-Once you have Deco running locally, explore these guides for advanced configuration:
+Once Deco is running locally, explore these guides:
 
 - **[Local Dev Setup](./Local-Dev-Setup)** - Advanced development environment configuration
-- **[Environments & Secrets](./Environments-and-Secrets)** - Managing different deployment environments  
-- **[Deployments](./Deployments)** - Detailed deployment strategies and CI/CD setup
+- **[Environments & Secrets](./Environments-and-Secrets)** - Managing deployment environments
+- **[Deployments](./Deployments)** - Detailed deployment strategies
