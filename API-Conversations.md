@@ -181,7 +181,3 @@ RLS policies ensure:
 - **[Data Model](#)** - Detailed schema for conversations table
 - **[System Overview](#)** - Architecture and design principles
 - **[Chat API](#)** - Message-level API endpoints and real-time features
-
----
-
-*Last updated: October 10, 2025*
