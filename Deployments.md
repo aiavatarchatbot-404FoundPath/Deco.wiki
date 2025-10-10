@@ -80,7 +80,6 @@ graph TD
     B --> C[Build & Deploy]
     C -->|Preview Deploy| D[Preview URL/QA]
     C -->|Main Branch| E[Production Live Site]
-    E --> F[Custom Domain (.vercel.app or yourdomain.com)]
     C --> G[Rollback via Dashboard]
 ```
 
