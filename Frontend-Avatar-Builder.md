@@ -43,27 +43,26 @@ User Access → Avatar Builder UI → Customize Avatar → Preview Changes → S
 ```mermaid
 flowchart LR
     %% User starts the avatar builder journey
-    User[User]
-    User --> AvatarUI[Avatar Builder UI]
+    User[User] -.-> AvatarUI[Avatar Builder UI]
     
     %% Base model selection
-    AvatarUI --> BaseSelect[Base Selection]
-    BaseSelect --> |Choose Adam or Eve| CustomPanel[Customization Panel]
+    AvatarUI -.-> BaseSelect[Base Selection]
+    BaseSelect -.->|Choose Adam or Eve| CustomPanel[Customization Panel]
     
     %% Customize avatar appearance
-    CustomPanel --> |Adjust appearance and outfits| Preview[3D Preview]
+    CustomPanel -.->|Adjust appearance and outfits| Preview[3D Preview]
     
     %% View real-time changes
-    Preview --> |View real-time changes| SaveAvatar[Save Avatar]
+    Preview -.->|View real-time changes| SaveAvatar[Save Avatar]
     
     %% Decide user type for storage
-    SaveAvatar --> UserType{User Type?}
-    UserType --> |Anonymous| TempStorage[/api/temp-avatars]
-    UserType --> |Logged In| ProfileStorage[profiles.rpm_companion_url]
+    SaveAvatar -.-> UserType{User Type?}
+    UserType -.->|Anonymous| TempStorage[/api/temp-avatars]
+    UserType -.->|Logged In| ProfileStorage[profiles.rpm_companion_url]
     
     %% Both paths lead to chat
-    TempStorage --> StartChat[Start Chat with Avatar]
-    ProfileStorage --> StartChat
+    TempStorage -.-> StartChat[Start Chat with Avatar]
+    ProfileStorage -.-> StartChat
     
     %% Apply styling
     classDef userNode fill:#e1f5ff,stroke:#0066cc,stroke-width:2px
