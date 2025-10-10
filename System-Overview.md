@@ -1,9 +1,5 @@
 # System Overview
 
-## Introduction
-
-The AI avatar chatbot platform built for real-time, safe and modular conversations. It combines Supabase for backend infrastructure with modern full-stack tools to deliver an interactive and ethical conversational experience. The platform enables users to create personalized AI avatars that engage in natural dialogue while maintaining safety and content moderation standards.
-
 ## High-Level Architecture
 
 The following diagram illustrates the core data flow through Deco's system:
