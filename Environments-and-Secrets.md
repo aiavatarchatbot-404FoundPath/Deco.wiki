@@ -1,20 +1,20 @@
 # Environments and Secrets
 ## Introduction
-This page provides guidance on managing environment variables and secrets for the Deco project. Proper configuration of environment variables is essential for both local development and production deployments. This guide covers how to securely store API keys, database credentials, and other sensitive configuration data while keeping your application secure across different environments.
+This page provides guidance on managing environment variables and secrets for the Deco project. Proper configuration of environment variables is essential for both local development and production deployments. This guide covers how to securely store API keys and other sensitive configuration data while keeping your application secure across different environments.
+
+**Important:** All database functionality is handled by Supabase. You do not need to configure custom database URLs or local database instances.
 
 ## Environment Variables Overview
 The following table lists the key environment variables used in the Deco project:
 
 | Variable Name | Required | Description | Example |
-|---------------|----------|-------------|----------|
-| `DATABASE_URL` | Yes | PostgreSQL database connection string | `postgresql://user@localhost:5432/deco` |
+|---------------|----------|-------------|---------|
 | `NEXTAUTH_URL` | Yes | Base URL for authentication callbacks | `http://localhost:3000` |
 | `NEXTAUTH_SECRET` | Yes | Secret key for NextAuth.js session encryption | `your-secret-here` |
 | `OPENAI_API_KEY` | Yes | API key for OpenAI services | `sk-...` |
 | `SUPABASE_URL` | Yes | Supabase project URL | `https://xxxxx.supabase.co` |
 | `SUPABASE_ANON_KEY` | Yes | Supabase anonymous key | `eyJhbGciOi...` |
-| `NODE_ENV` | Yes | Application environment mode | `development`, `production`, `test` |
-| `PORT` | No | Server port (defaults to 3000) | `3000` |
+| `SUPABASE_SERVICE_ROLE_KEY` | No | Supabase service role key (for admin operations) | `eyJhbGciOi...` |
 
 ## Local Development Setup
 ### Using `.env.local`
@@ -27,9 +27,6 @@ For local development, environment variables should be stored in a `.env.local` 
 
 2. **Edit `.env.local` with your actual values:**
    ```bash
-   # Database
-   DATABASE_URL="postgresql://user:password@localhost:5432/deco_dev"
-   
    # Authentication
    NEXTAUTH_URL="http://localhost:3000"
    NEXTAUTH_SECRET="generate-a-random-secret-here"
@@ -37,16 +34,17 @@ For local development, environment variables should be stored in a `.env.local` 
    # API Keys
    OPENAI_API_KEY="your-openai-api-key"
    
-   # Supabase
+   # Supabase (handles all database functionality)
    SUPABASE_URL="https://xxxxx.supabase.co"
    SUPABASE_ANON_KEY="your-supabase-anon-key"
+   # Optional: Only needed for admin/server-side operations
+   SUPABASE_SERVICE_ROLE_KEY="your-supabase-service-role-key"
    ```
 
 3. **Important:** The `.env.local` file should **never** be committed to version control. It is automatically excluded via `.gitignore`.
 
 ### Environment File Priority
 Next.js loads environment variables in the following priority order:
-
 - `.env.local` (highest priority, loaded in all environments except test)
 - `.env.development` (loaded in development mode)
 - `.env.production` (loaded in production mode)
@@ -58,7 +56,7 @@ For production deployments on Vercel, follow these steps to configure environmen
 1. **Navigate to your project** on the Vercel dashboard
 2. Go to **Settings** > **Environment Variables**
 3. **Add each environment variable:**
-   - Enter the variable name (e.g., `DATABASE_URL`)
+   - Enter the variable name (e.g., `SUPABASE_URL`)
    - Enter the variable value
    - Select the environments where it should be available:
      - **Production** - for production deployments
@@ -72,7 +70,7 @@ You can also manage environment variables using the Vercel CLI:
 
 ```bash
 # Add a new environment variable
-vercel env add DATABASE_URL production
+vercel env add SUPABASE_URL production
 
 # Pull environment variables to local .env file
 vercel env pull .env.local
@@ -123,12 +121,12 @@ Follow these security guidelines to protect sensitive information:
   - For Vercel deployments, trigger a new deployment after updating variables
   - Clear Next.js cache: `rm -rf .next`
 
-**Problem: Database connection fails**
+**Problem: Supabase connection fails**
 - **Solution:**
-  - Verify `DATABASE_URL` format is correct
-  - Check database server is running
-  - Ensure database credentials are valid
-  - Test connection string independently
+  - Verify `SUPABASE_URL` format is correct
+  - Ensure `SUPABASE_ANON_KEY` is valid
+  - Check your Supabase project is active
+  - Verify API keys haven't been rotated in Supabase dashboard
 
 **Problem: Authentication errors**
 - **Solution:**
@@ -147,11 +145,10 @@ Follow these security guidelines to protect sensitive information:
 ```javascript
 // Check if environment variables are loaded (server-side only)
 console.log('Environment check:', {
-  nodeEnv: process.env.NODE_ENV,
-  hasDatabase: !!process.env.DATABASE_URL,
-  hasOpenAI: !!process.env.OPENAI_API_KEY,
   hasSupabaseUrl: !!process.env.SUPABASE_URL,
   hasSupabaseKey: !!process.env.SUPABASE_ANON_KEY,
+  hasOpenAI: !!process.env.OPENAI_API_KEY,
+  hasNextAuth: !!process.env.NEXTAUTH_SECRET,
 });
 ```
 
@@ -164,6 +161,3 @@ For more information on related topics, see:
 - **[Local Dev Setup](Local-Dev-Setup)** - Complete guide to setting up your local development environment
 - **[Deployments](Deployments)** - Deploy Deco to production environments
 - **[Contributing](Contributing)** - Guidelines for contributing to the project
-
----
-**Need help?** If you encounter issues not covered here, please open an issue on GitHub or reach out to the team.
