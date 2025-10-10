@@ -1,6 +1,6 @@
 # Quickstart Guide
 
-This guide will walk through setting up the development environment and deploying this AI avatar chatbot app.
+> **Important**: This guide helps you set up and run **this specific Deco project**. You are working with the existing Deco codebase and infrastructure, not creating a new independent project.
 
 ## Prerequisites
 
@@ -11,9 +11,9 @@ Before you begin, ensure you have the following:
 - **OpenAI API key** for AI functionality
 - **Vercel account** (optional, for deployment)
 
-## Step-by-Step Installation
+## Set Up and Run Deco
 
-### 1. Clone the Repository
+### 1. Clone the Deco Repository
 
 ```bash
 git clone https://github.com/aiavatarchatbot-404FoundPath/Deco.git
@@ -57,7 +57,7 @@ CREATE POLICY "Users can update own profile" ON profiles
   FOR UPDATE USING (auth.uid() = user_id);
 ```
 
-### 4. Configure Environment Variables
+### 4. Configure Environment Variables for Deco
 
 Create a `.env.local` file in the project root:
 
@@ -65,10 +65,10 @@ Create a `.env.local` file in the project root:
 cp .env.example .env.local
 ```
 
-Update the environment variables:
+Update the environment variables with your credentials:
 
 | Variable | Description | Example |
-|----------|-------------|---------|
+|----------|-------------|---------|  
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL | `https://your-project.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key | `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...` |
@@ -76,7 +76,7 @@ Update the environment variables:
 | `NEXTAUTH_SECRET` | Random string for NextAuth | `your-secret-key` |
 | `NEXTAUTH_URL` | Your app URL | `http://localhost:3000` |
 
-### 5. Start Local Development Server
+### 5. Start the Deco Development Server
 
 ```bash
 # Using npm
@@ -86,33 +86,33 @@ npm run dev
 pnpm dev
 ```
 
-Your app will be available at `http://localhost:3000`
+The Deco app will be available at `http://localhost:3000`
 
-### 6. Optional: Deploy to Vercel
+### 6. Optional: Deploy Deco to Vercel
 
 ```bash
 # Install Vercel CLI
 npm i -g vercel
 
-# Deploy
+# Deploy from the Deco project directory
 vercel
 
 # Follow the prompts to configure your deployment
 ```
 
-## Onboarding Journey Flowchart
+## Deco Setup Flowchart
 
 ```mermaid
 flowchart TD
-    A[User starts] --> B[Clone Repository]
+    A[Start] --> B[Clone Deco Repository]
     B --> C[Install Dependencies]
     C --> D[Setup Supabase Tables & RLS]
     D --> E[Configure Environment Variables]
-    E --> F[Start Local Dev Server]
+    E --> F[Start Deco Dev Server]
     F --> G{Ready to deploy?}
-    G -->|Yes| H[Deploy to Vercel]
+    G -->|Yes| H[Deploy Deco to Vercel]
     G -->|No| I[Continue Local Development]
-    H --> J[Production Ready!]
+    H --> J[Deco Running in Production!]
     I --> J
 ```
 
@@ -152,8 +152,8 @@ flowchart TD
 
 ## Next Steps
 
-Once you have the basic setup working, explore these guides for advanced configuration:
+Once you have Deco running locally, explore these guides for advanced configuration:
 
 - **[Local Dev Setup](./Local-Dev-Setup)** - Advanced development environment configuration
-- **[Environments & Secrets](./Environments-and-Secrets)** - Managing different deployment environments
+- **[Environments & Secrets](./Environments-and-Secrets)** - Managing different deployment environments  
 - **[Deployments](./Deployments)** - Detailed deployment strategies and CI/CD setup
