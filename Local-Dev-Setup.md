@@ -1,6 +1,6 @@
 # Local Dev Setup
 
-This guide covers how to set up, run, and debug the Deco app locally on your development machine.
+This guide covers how to set up, run and debug the AI Avatar chatbot app locally on your development machine.
 
 ## Prerequisites
 
@@ -28,11 +28,6 @@ Install all required npm packages using your preferred package manager:
 **Using npm:**
 ```bash
 npm install
-```
-
-**Using pnpm:**
-```bash
-pnpm install
 ```
 
 This will download and install all dependencies listed in `package.json`.
@@ -63,11 +58,6 @@ Start the development server:
 **Using npm:**
 ```bash
 npm run dev
-```
-
-**Using pnpm:**
-```bash
-pnpm dev
 ```
 
 ### Expected Output
@@ -137,7 +127,7 @@ For the best development experience with the Deco stack, we recommend installing
 ```bash
 # Delete node_modules and reinstall
 rm -rf node_modules
-npm install  # or pnpm install
+npm install 
 ```
 
 ### Missing .env File
@@ -183,49 +173,6 @@ rm -rf .next
 npm run dev
 ```
 
-## Debugging Tips (Optional)
-
-### VS Code Debugger
-
-For advanced debugging, set up the VS Code debugger:
-
-1. Create `.vscode/launch.json`:
-   ```json
-   {
-     "version": "0.2.0",
-     "configurations": [
-       {
-         "name": "Next.js: debug server-side",
-         "type": "node-terminal",
-         "request": "launch",
-         "command": "npm run dev"
-       },
-       {
-         "name": "Next.js: debug client-side",
-         "type": "chrome",
-         "request": "launch",
-         "url": "http://localhost:3000"
-       }
-     ]
-   }
-   ```
-
-2. Set breakpoints in your code
-3. Use the Debug panel (F5) to start debugging
-
-### Console Logging
-
-For quick debugging:
-- **Client-side:** `console.log()` - appears in browser DevTools
-- **Server-side:** `console.log()` - appears in terminal where dev server is running
-
-### Browser DevTools
-
-- **Chrome/Edge:** F12 or Ctrl+Shift+I (Cmd+Option+I on Mac)
-- **Network tab:** Inspect API calls
-- **Console tab:** View logs and errors
-- **React DevTools:** Install the browser extension for React component inspection
-
 ## Backend & Database Setup
 
 **The Supabase backend is preconfigured** - you don't need to set up a local database. The application connects to a hosted Supabase instance using the credentials in your `.env.local` file. This means:
@@ -234,7 +181,7 @@ For quick debugging:
 - No database migrations to run locally
 - Shared development database accessible to all team members
 
-If you need to work with database schemas or migrations, see the [Database Setup](./Database-Setup) page (if available).
+If you need to work with database schemas or migrations, see the [Database Setup](./Database-Setup) page.
 
 ## Next Steps
 
@@ -243,7 +190,3 @@ Once your local development environment is running successfully:
 - **[Environments & Secrets](./Environments-&-Secrets)** - Learn about environment configuration across different deployment stages
 - **[Deployments](./Deployments)** - Understand how to deploy your changes to staging and production
 - **[Troubleshooting](./Troubleshooting)** - Deep dive into more complex issues and solutions
-
----
-
-If you encounter issues not covered here, check the [Troubleshooting](./Troubleshooting) page or reach out to the team for assistance.
