@@ -2,8 +2,8 @@
 
 ## Overview
 
-Deco uses **Supabase** as its managed backend-as-a-service platform, providing:
-- **PostgreSQL database**: Stores all conversation, user, and RAG data
+We use **Supabase** as its managed backend-as-a-service platform, providing:
+- **PostgreSQL database**: Stores all conversation, user and RAG data
 - **Authentication**: User management and JWT-based auth
 - **File storage**: Bucket storage for document uploads and avatar files
 - **Realtime API**: WebSocket-based real-time subscriptions for live updates
