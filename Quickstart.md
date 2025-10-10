@@ -25,9 +25,6 @@ Choose your preferred package manager:
 ```bash
 # Using npm
 npm install
-
-# Or using pnpm (recommended for faster installs)
-pnpm install
 ```
 
 ### 3. Configure Environment Variables
@@ -50,9 +47,6 @@ Refer to `.env.example` for all required variables.
 ```bash
 # Using npm
 npm run dev
-
-# Using pnpm
-pnpm dev
 ```
 
 The app will be available at `http://localhost:3000`
