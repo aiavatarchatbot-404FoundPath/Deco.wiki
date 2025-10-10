@@ -276,14 +276,6 @@ Safety pipeline integrates with several data model components:
 - [Security & Privacy](Security-and-Privacy) - Comprehensive security framework
 - [Troubleshooting](Troubleshooting) - Common safety pipeline issues and solutions
 
-## Support & Maintenance
-
-For technical issues with the safety pipeline:
-- **Development team:** Technical implementation questions
-- **Clinical advisors:** Mental health best practices
-- **Legal team:** Privacy and compliance requirements
-- **Community liaisons:** Cultural sensitivity and accessibility
-
 ---
 
 *This pipeline is designed to save lives while respecting user privacy and autonomy. Regular review and updates ensure we maintain the highest standards of care and effectiveness.*
