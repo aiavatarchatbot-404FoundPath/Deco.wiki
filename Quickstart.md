@@ -1,6 +1,6 @@
 # Quickstart Guide
 
-Get up and running with Deco in minutes! This guide will walk you through setting up your development environment and deploying your first AI avatar chatbot.
+This guide will walk through setting up the development environment and deploying this AI avatar chatbot app.
 
 ## Prerequisites
 
@@ -157,13 +157,3 @@ Once you have the basic setup working, explore these guides for advanced configu
 - **[Local Dev Setup](./Local-Dev-Setup)** - Advanced development environment configuration
 - **[Environments & Secrets](./Environments-and-Secrets)** - Managing different deployment environments
 - **[Deployments](./Deployments)** - Detailed deployment strategies and CI/CD setup
-
-## Need Help?
-
-If you encounter issues not covered in this guide:
-
-1. Check the [GitHub Issues](https://github.com/aiavatarchatbot-404FoundPath/Deco/issues) for existing solutions
-2. Review the [full documentation](./Home) for detailed explanations
-3. Join our community discussions for support
-
-Happy coding! 🚀
