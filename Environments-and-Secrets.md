@@ -1,6 +1,6 @@
 # Environments and Secrets
 ## Introduction
-This page provides guidance on managing environment variables and secrets for the Deco project. Proper configuration of environment variables is essential for both local development and production deployments. This guide covers how to securely store API keys and other sensitive configuration data while keeping your application secure across different environments.
+This page provides guidance on managing environment variables and secrets for this project. Proper configuration of environment variables is essential for both local development and production deployments. This page covers how to securely store API keys and other sensitive configuration data while keeping your application secure across different environments.
 
 **Important:** All database functionality is handled by Supabase. You do not need to configure custom database URLs or local database instances.
 
@@ -88,22 +88,10 @@ Follow these security guidelines to protect sensitive information:
 - **DON'T:** Commit files like `.env.local`, `.env.production`, or any file with actual secrets
 - **DON'T:** Hardcode API keys or secrets directly in your source code
 
-### Rotate Keys Regularly
-- Change API keys and secrets periodically
-- Immediately rotate any keys that may have been exposed
-- Use different keys for development, staging, and production environments
-
 ### Limit Access
 - Only share environment variables and secrets with trusted team members
 - Use role-based access control in deployment platforms
 - Consider using secret management services (e.g., AWS Secrets Manager, HashiCorp Vault) for large teams
-
-### Additional Security Measures
-- Use strong, randomly generated secrets (at least 32 characters)
-- Enable two-factor authentication on all service accounts
-- Regularly audit who has access to secrets
-- Monitor logs for unauthorized access attempts
-- Use environment-specific keys (never reuse production keys in development)
 
 ## Troubleshooting
 ### Common Issues
