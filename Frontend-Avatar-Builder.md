@@ -39,31 +39,33 @@ User Access → Avatar Builder UI → Customize Avatar → Preview Changes → S
 6. **Save Decision**: Choose anonymous (temp) or profile save
 7. **Chat Integration**: Navigate to chat with custom avatar link
 ## System Architecture
+
 ```mermaid
 flowchart LR
-    %% Main user entry point
-    User[User] --> AvatarUI[Avatar Builder UI]
+    %% User starts the avatar builder journey
+    User[User]
+    User --> AvatarUI[Avatar Builder UI]
     
-    %% Base selection step
+    %% Base model selection
     AvatarUI --> BaseSelect[Base Selection]
-    BaseSelect -->|Choose Adam or Eve| CustomPanel[Customization Panel]
+    BaseSelect --> |Choose Adam or Eve| CustomPanel[Customization Panel]
     
-    %% Customization step
-    CustomPanel -->|Adjust appearance, outfits, colors| Preview[3D Preview]
+    %% Customize avatar appearance
+    CustomPanel --> |Adjust appearance and outfits| Preview[3D Preview]
     
-    %% Preview and save step
-    Preview -->|View real-time changes| SaveAvatar[Save Avatar]
+    %% View real-time changes
+    Preview --> |View real-time changes| SaveAvatar[Save Avatar]
     
-    %% User type decision - anonymous or logged in
+    %% Decide user type for storage
     SaveAvatar --> UserType{User Type?}
-    UserType -->|Anonymous| TempStorage[/api/temp-avatars]
-    UserType -->|Logged In| ProfileStorage[profiles.rpm_companion_url]
+    UserType --> |Anonymous| TempStorage[/api/temp-avatars]
+    UserType --> |Logged In| ProfileStorage[profiles.rpm_companion_url]
     
     %% Both paths lead to chat
     TempStorage --> StartChat[Start Chat with Avatar]
     ProfileStorage --> StartChat
     
-    %% Styling for clarity
+    %% Apply styling
     classDef userNode fill:#e1f5ff,stroke:#0066cc,stroke-width:2px
     classDef processNode fill:#fff4e6,stroke:#ff9800,stroke-width:2px
     classDef storageNode fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
@@ -74,6 +76,7 @@ flowchart LR
     class TempStorage,ProfileStorage storageNode
     class UserType decisionNode
 ```
+
 ## Integration Points
 ### API Integration
 - **[API Avatars](API-Avatars)**: Handles avatar save/promote operations
