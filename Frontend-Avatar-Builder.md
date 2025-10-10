@@ -40,26 +40,24 @@ User Access → Avatar Builder UI → Customize Avatar → Preview Changes → S
 7. **Chat Integration**: Navigate to chat with custom avatar link
 ## System Architecture
 ```mermaid
-%%-- Avatar Builder System Flow --%%
-%%-- This diagram shows the complete user journey through the avatar builder --%%
 flowchart LR
-    %% Main user flow
+    %% Main user entry point
     User[User] --> AvatarUI[Avatar Builder UI]
     
     %% Base selection step
     AvatarUI --> BaseSelect[Base Selection]
-    BaseSelect --> |Choose Adam or Eve| CustomPanel[Customization Panel]
+    BaseSelect -->|Choose Adam or Eve| CustomPanel[Customization Panel]
     
     %% Customization step
-    CustomPanel --> |Adjust appearance, outfits, colors| Preview[3D Preview]
+    CustomPanel -->|Adjust appearance, outfits, colors| Preview[3D Preview]
     
     %% Preview and save step
-    Preview --> |View real-time changes| SaveAvatar[Save Avatar]
+    Preview -->|View real-time changes| SaveAvatar[Save Avatar]
     
     %% User type decision - anonymous or logged in
     SaveAvatar --> UserType{User Type?}
-    UserType --> |Anonymous| TempStorage[/api/temp-avatars]
-    UserType --> |Logged In| ProfileStorage[profiles.rpm_companion_url]
+    UserType -->|Anonymous| TempStorage[/api/temp-avatars]
+    UserType -->|Logged In| ProfileStorage[profiles.rpm_companion_url]
     
     %% Both paths lead to chat
     TempStorage --> StartChat[Start Chat with Avatar]
