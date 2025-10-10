@@ -8,7 +8,7 @@ We use **Supabase** as its managed backend-as-a-service platform, providing:
 - **File storage**: Bucket storage for document uploads and avatar files
 - **Realtime API**: WebSocket-based real-time subscriptions for live updates
 
-Supabase handles infrastructure concerns, allowing the project to focus on the chatbot logic, RAG pipeline, and safety features.
+Supabase handles infrastructure concerns, allowing the project to focus on the chatbot logic, RAG pipeline and safety features.
 
 ---
 
@@ -97,7 +97,7 @@ Context sources used for RAG (Retrieval-Augmented Generation).
 | `source` | text | Source URL or file path |
 | `created_at` | timestamptz | Document ingestion timestamp |
 
-**RLS**: ⚠️ **Disabled** (marked as "Unrestricted"). All authenticated users can access all documents. This is intentional for RAG context sharing but requires monitoring.
+**RLS**: **Disabled** (marked as "Unrestricted"). All authenticated users can access all documents. This is intentional for RAG context sharing but requires monitoring.
 
 **Relationships**: One document has many file_chunks.
 
@@ -115,7 +115,7 @@ Embedded text chunks for vector search in RAG pipeline.
 | `embedding` | vector | Text embedding for similarity search |
 | `metadata` | jsonb | Additional chunk metadata |
 
-**RLS**: ⚠️ **Disabled** (marked as "Unrestricted"). Allows RAG pipeline to query all chunks efficiently. Monitor for sensitive data leakage.
+**RLS**: **Disabled** (marked as "Unrestricted"). Allows RAG pipeline to query all chunks efficiently. Monitor for sensitive data leakage.
 
 **Relationships**: Many chunks belong to one document.
 
@@ -134,7 +134,7 @@ Metadata for uploaded files (used with RAG ingestion).
 | `uploaded_by` | uuid | Foreign key to auth.users |
 | `created_at` | timestamptz | Upload timestamp |
 
-**RLS**: ⚠️ **Disabled** (marked as "Unrestricted").
+**RLS**: **Disabled** (marked as "Unrestricted").
 
 ---
 
@@ -159,7 +159,7 @@ Tracks anonymous user avatars for temporary sessions.
 ### latest_temporary_avatar (view)
 Database view that fetches the most recent temporary avatar for a given session.
 
-**RLS**: ⚠️ **Disabled** (marked as "Unrestricted"). Views inherit security from underlying tables, but this requires extra attention.
+**RLS**: **Disabled** (marked as "Unrestricted"). Views inherit security from underlying tables, but this requires extra attention.
 
 ---
 
@@ -307,7 +307,7 @@ Supabase's Row Level Security ensures data isolation at the database level:
 
 7. **companion_avatars**: Access controlled based on companion ownership.
 
-### Tables Without RLS (⚠️ Security Notes)
+### Tables Without RLS
 
 The following tables have RLS **disabled** for operational reasons:
 
