@@ -83,10 +83,10 @@ vercel env ls
 Follow these security guidelines to protect sensitive information:
 
 ### Never Commit Secrets
-- ✅ **DO:** Keep `.env.local` and all files containing secrets out of version control
-- ✅ **DO:** Use `.env.example` with placeholder values to document required variables
-- ❌ **DON'T:** Commit files like `.env.local`, `.env.production`, or any file with actual secrets
-- ❌ **DON'T:** Hardcode API keys or secrets directly in your source code
+- **DO:** Keep `.env.local` and all files containing secrets out of version control
+- **DO:** Use `.env.example` with placeholder values to document required variables
+- **DON'T:** Commit files like `.env.local`, `.env.production`, or any file with actual secrets
+- **DON'T:** Hardcode API keys or secrets directly in your source code
 
 ### Rotate Keys Regularly
 - Change API keys and secrets periodically
