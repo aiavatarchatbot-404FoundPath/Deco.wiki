@@ -41,39 +41,39 @@ User Access → Avatar Builder UI → Customize Avatar → Preview Changes → S
 ## System Architecture
 
 ```mermaid
-flowchart LR
+graph LR
     %% User starts the avatar builder journey
-    User[User] -.-> AvatarUI[Avatar Builder UI]
+    A[User] --> B[Avatar Builder UI]
     
     %% Base model selection
-    AvatarUI -.-> BaseSelect[Base Selection]
-    BaseSelect -.->|Choose Adam or Eve| CustomPanel[Customization Panel]
+    B --> C[Base Selection]
+    C -->|Choose Adam or Eve| D[Customization Panel]
     
     %% Customize avatar appearance
-    CustomPanel -.->|Adjust appearance and outfits| Preview[3D Preview]
+    D -->|Adjust appearance outfits colors| E[3D Preview]
     
     %% View real-time changes
-    Preview -.->|View real-time changes| SaveAvatar[Save Avatar]
+    E -->|View real-time changes| F[Save Avatar]
     
     %% Decide user type for storage
-    SaveAvatar -.-> UserType{User Type?}
-    UserType -.->|Anonymous| TempStorage[/api/temp-avatars]
-    UserType -.->|Logged In| ProfileStorage[profiles.rpm_companion_url]
+    F --> G{User Type?}
+    G -->|Anonymous| H[/api/temp-avatars]
+    G -->|Logged In| I[profiles.rpm_companion_url]
     
     %% Both paths lead to chat
-    TempStorage -.-> StartChat[Start Chat with Avatar]
-    ProfileStorage -.-> StartChat
+    H --> J[Start Chat with Avatar]
+    I --> J
     
-    %% Apply styling
+    %% Apply styling for clarity
     classDef userNode fill:#e1f5ff,stroke:#0066cc,stroke-width:2px
     classDef processNode fill:#fff4e6,stroke:#ff9800,stroke-width:2px
     classDef storageNode fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
     classDef decisionNode fill:#ffebee,stroke:#f44336,stroke-width:2px
     
-    class User,StartChat userNode
-    class AvatarUI,BaseSelect,CustomPanel,Preview,SaveAvatar processNode
-    class TempStorage,ProfileStorage storageNode
-    class UserType decisionNode
+    class A,J userNode
+    class B,C,D,E,F processNode
+    class H,I storageNode
+    class G decisionNode
 ```
 
 ## Integration Points
