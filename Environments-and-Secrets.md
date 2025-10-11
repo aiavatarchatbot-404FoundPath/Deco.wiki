@@ -101,8 +101,6 @@ For production deployments on Vercel, follow these steps to configure environmen
   - Avoid spaces around the `=` sign
   - Each variable should be on its own line
 
-**Warning:** Never log actual secret values, only check their presence using `!!`.
-
 ## Further Reading
 For more information on related topics, see:
 
