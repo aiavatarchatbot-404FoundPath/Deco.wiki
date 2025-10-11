@@ -28,7 +28,6 @@
   - [Security & Privacy](Security-and-Privacy)
   - [Accessibility](Accessibility)
   - [Ethical Guidelines](Ethical-Guidelines)
-  - [Contributing](CONTRIBUTING)
 - **Roadmap**
   - [Milestones & Backlog](Roadmap)
-  - [Architecture Decision Records](ADRs)
+ 
