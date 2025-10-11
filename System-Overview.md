@@ -69,10 +69,10 @@ The AI/ML layer powers intelligent conversations through:
   - Indexes knowledge bases and conversation history
   - Retrieves relevant context for each user query
   - Augments prompts with retrieved information for more accurate responses
-- **Prompt Engineering**: Carefully crafted system prompts that define avatar personalities and behavioral guidelines
+- **Prompt Engineering**: Carefully crafted system prompts that define avatar personalities and behavioural guidelines
 - **Context Management**: Maintains conversation history and user preferences for coherent multi-turn dialogues
 
-The RAG pipeline significantly improves response quality by grounding AI outputs in factual information and user-specific context.
+The RAG pipeline significantly improves response quality by grounding AI outputs in factual information and user specific context.
 
 ### 5. Integrations (Ready Player Me Avatars, Vercel Deploy)
 
@@ -87,15 +87,13 @@ External integrations extend our web application's capabilities:
   - Automatic deployments from Git repositories
   - Edge network for global low-latency access
   - Serverless function execution for API routes
-  - Built-in analytics and monitoring tools
 
-These integrations reduce development complexity and leverage best-in-class services for avatar creation and infrastructure management.
 
 ## Related Documentation
 
 For more detailed information about specific subsystems, see:
 
-- [Data Model](Data-Model) - Database schema, relationships, and RLS policies
+- [Data Model](Data-Model) - Database schema, relationships and RLS policies
 - [RAG Pipeline](RAG-Pipeline) - Retrieval-Augmented Generation implementation details
 - [Safety Pipeline](Safety-Pipeline) - Content moderation rules and filtering logic
 - [Avatar Builder](Avatar-Builder) - Frontend avatar customization interface and API integration
