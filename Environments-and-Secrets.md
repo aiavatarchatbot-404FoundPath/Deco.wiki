@@ -1,6 +1,6 @@
 # Environments and Secrets
 ## Introduction
-This page provides guidance on managing environment variables and secrets for this project. Proper configuration of environment variables is essential for both local development and production deployments. This page covers how to securely store API keys and other sensitive configuration data while keeping your application secure across different environments.
+This page provides guidance on managing environment variables and secrets for this project. Proper configuration of environment variables is very important for both local development and production deployments. This page covers how to securely store API keys and other sensitive configuration data while keeping your application secure across different environments.
 
 **Important:** All database functionality is handled by Supabase. You do not need to configure custom database URLs or local database instances.
 
@@ -65,34 +65,6 @@ For production deployments on Vercel, follow these steps to configure environmen
 4. Click **Save**
 5. **Redeploy** your application to apply the new environment variables
 
-### Vercel CLI
-You can also manage environment variables using the Vercel CLI:
-
-```bash
-# Add a new environment variable
-vercel env add SUPABASE_URL production
-
-# Pull environment variables to local .env file
-vercel env pull .env.local
-
-# List all environment variables
-vercel env ls
-```
-
-## Security Best Practices
-Follow these security guidelines to protect sensitive information:
-
-### Never Commit Secrets
-- **DO:** Keep `.env.local` and all files containing secrets out of version control
-- **DO:** Use `.env.example` with placeholder values to document required variables
-- **DON'T:** Commit files like `.env.local`, `.env.production`, or any file with actual secrets
-- **DON'T:** Hardcode API keys or secrets directly in your source code
-
-### Limit Access
-- Only share environment variables and secrets with trusted team members
-- Use role-based access control in deployment platforms
-- Consider using secret management services (e.g., AWS Secrets Manager, HashiCorp Vault) for large teams
-
 ## Troubleshooting
 ### Common Issues
 
@@ -128,17 +100,6 @@ Follow these security guidelines to protect sensitive information:
   - Don't use quotes around multi-word values unless necessary
   - Avoid spaces around the `=` sign
   - Each variable should be on its own line
-
-### Debugging Tips
-```javascript
-// Check if environment variables are loaded (server-side only)
-console.log('Environment check:', {
-  hasSupabaseUrl: !!process.env.SUPABASE_URL,
-  hasSupabaseKey: !!process.env.SUPABASE_ANON_KEY,
-  hasOpenAI: !!process.env.OPENAI_API_KEY,
-  hasNextAuth: !!process.env.NEXTAUTH_SECRET,
-});
-```
 
 **Warning:** Never log actual secret values, only check their presence using `!!`.
 
