@@ -1,4 +1,4 @@
-> 🔙 Return to [Project README](https://github.com/aiavatarchatbot-404FoundPath/Deco)
+> Return to [Project README](https://github.com/aiavatarchatbot-404FoundPath/Deco)
 
 # Trust-Building AI Avatar Conversations (DECO3801)
 
@@ -7,7 +7,7 @@ Empathetic, trauma-informed AI chatbot for Youth Justice - blending human-like 3
 **Core Vision**
 - Build *trust-based* conversational AI for vulnerable youth.
 - Ensure *safety-first* response design.
-- Maintain *ethical, private, and culturally appropriate* interactions.
+- Maintain *ethical, private and culturally appropriate* interactions.
 
 **Stack Overview**
 - **Frontend:** Next.js, TailwindCSS, React Three Fiber
