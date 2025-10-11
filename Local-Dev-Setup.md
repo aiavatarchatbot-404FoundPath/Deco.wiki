@@ -4,10 +4,10 @@ This guide covers how to set up, run and debug the AI Avatar chatbot app locally
 
 ## Prerequisites
 
-Before you begin, ensure you have the following installed and configured:
+Before you begin, make sure you have the following installed and configured:
 
 - **Node.js** (version 18.x or higher recommended)
-- **npm** or **pnpm** (package manager)
+- **npm** (package manager)
 - **Git** (for cloning the repository)
 - **Internet access** (for installing dependencies and connecting to services)
 - **`.env.local`** file (created from `.env.example` - see [Setting up .env file](#setting-up-env-file) below)
@@ -23,7 +23,7 @@ cd Deco
 
 ## 2. Installing Dependencies
 
-Install all required npm packages using your preferred package manager:
+Install all required npm packages:
 
 **Using npm:**
 ```bash
@@ -47,7 +47,7 @@ The application requires environment variables to run properly:
    - Authentication secrets
    - Other service credentials
 
-**Note:** The Supabase backend is preconfigured in the project. You don't need to set up a local database - just ensure your `.env.local` points to the correct Supabase instance.
+**Note:** The Supabase backend is preconfigured in the project. You don't need to set up a local database - just make sure your `.env.local` points to the correct Supabase instance.
 
 For detailed information about environment variables, see the [Environments & Secrets](./Environments-&-Secrets) page.
 
@@ -79,43 +79,6 @@ Once the server is running, open your browser and navigate to:
 ```
 http://localhost:3000
 ```
-
-## 5. Hot Reloading & Development Workflow
-
-The development server supports **hot module replacement (HMR)**, which means:
-
-- Changes to your code are automatically reflected in the browser
-- No need to manually refresh the page
-- State is often preserved during updates
-
-### Typical Modification Flow
-
-1. Make changes to your source files (`.js`, `.jsx`, `.ts`, `.tsx`, `.css`, etc.)
-2. Save the file
-3. The browser will automatically reload with your changes
-
-### Stopping the Server
-
-To stop the development server:
-- Press `Ctrl+C` in the terminal where the server is running
-
-### Restarting the Server
-
-If you need to restart the server (e.g., after changing `.env.local`):
-1. Stop the server with `Ctrl+C`
-2. Run `npm run dev` or `pnpm dev` again
-
-## 6. Recommended VS Code Extensions
-
-For the best development experience with the Deco stack, we recommend installing these VS Code extensions:
-
-- **ESLint** (`dbaeumer.vscode-eslint`) - JavaScript/TypeScript linting
-- **Prettier - Code formatter** (`esbenp.prettier-vscode`) - Consistent code formatting
-- **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`) - Autocomplete for Tailwind classes
-- **JavaScript and TypeScript Nightly** (`ms-vscode.vscode-typescript-next`) - Enhanced JS/TS support
-- **Path Intellisense** (`christian-kohler.path-intellisense`) - Autocomplete for file paths
-- **GitLens** (`eamodio.gitlens`) - Enhanced Git integration
-- **Auto Rename Tag** (`formulahendry.auto-rename-tag`) - Automatically rename paired HTML/JSX tags
 
 ## 7. Common Troubleshooting Tips
 
