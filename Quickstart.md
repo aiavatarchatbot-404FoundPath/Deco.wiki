@@ -20,8 +20,6 @@ cd Deco
 
 ### 2. Install Dependencies
 
-Choose your preferred package manager:
-
 ```bash
 # Using npm
 npm install
@@ -82,7 +80,7 @@ flowchart TD
 
 ## Troubleshooting
 
-### npm/pnpm Install Issues
+### npm Install Issues
 
 - **"Module not found" errors**: Delete `node_modules` and reinstall
   ```bash
