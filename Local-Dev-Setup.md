@@ -80,7 +80,7 @@ Once the server is running, open your browser and navigate to:
 http://localhost:3000
 ```
 
-## 7. Common Troubleshooting Tips
+## 5. Common Troubleshooting Tips
 
 ### Module Issues
 
