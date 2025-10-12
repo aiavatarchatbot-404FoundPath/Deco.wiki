@@ -1,5 +1,3 @@
-# RAG Debug API
-
 ## Overview
 
 The `/api/rag-debug` endpoint helps you inspect what context chunks the RAG (Retrieval-Augmented Generation) pipeline is retrieving for any query. This debugging tool allows you to:
@@ -10,7 +8,7 @@ The `/api/rag-debug` endpoint helps you inspect what context chunks the RAG (Ret
 - Troubleshoot issues with missing or unexpected context
 - Inspect metadata and source information for retrieved chunks
 
-This endpoint is essential for diagnosing problems with chat answers, improving retrieval quality, and understanding how the RAG system processes queries.
+This endpoint is essential for diagnosing problems with chat answers, improving retrieval quality and understanding how the RAG system processes queries.
 
 ---
 
@@ -132,7 +130,7 @@ Compare the `similarity` scores and `content` of results to understand which phr
 
 ---
 
-## Troubleshooting Guide
+## Troubleshooting
 
 ### Common Issues and Solutions
 
@@ -203,11 +201,6 @@ Compare the `similarity` scores and `content` of results to understand which phr
 - **0.30 - 0.49**: Weak match, possibly tangential
 - **< 0.30**: Poor match, likely irrelevant
 
-**Tips:**
-- Set `threshold` to 0.6-0.7 for production use
-- Lower threshold for broader exploration during debugging
-- Consider semantic similarity vs. keyword matching
-
 ---
 
 ## System Flow Diagram
@@ -232,69 +225,3 @@ flowchart LR
     O --> Q[Re-test]
     Q --> B
 ```
-
----
-
-## Security & Privacy
-
-### Authentication Requirements
-
-- **Only authenticated users** can access `/api/rag-debug`
-- Valid session token or API key required in Authorization header
-- Unauthenticated requests return `401 Unauthorized`
-
-### Data Visibility & Access Control
-
-- Results respect **Row-Level Security (RLS)** policies on `file_chunks` table
-- Users only see chunks from files they have permission to access
-- Organization-level isolation enforced at database level
-- Debug output filtered based on user's role and permissions
-
-### Privacy Considerations
-
-- Query text is logged for debugging purposes (check retention policies)
-- Similarity scores and chunk content may contain sensitive information
-- Ensure proper access controls before sharing debug output
-- Consider PII redaction in logs and responses
-
-### Rate Limiting
-
-- Debug endpoint may have stricter rate limits than production endpoints
-- Avoid running automated tests at high frequency
-- Use caching for repeated queries
-
----
-
-## Related Documentation
-
-- **[RAG Pipeline](RAG-Pipeline)** - Overview of the complete RAG architecture and retrieval process
-- **[Data Model (Supabase)](Data-Model)** - Database schema including `file_chunks` table structure and embedding storage
-- **[CSV Ingestion & Backfill](API-Ingest-and-Backfill)** - How to import CSV files and generate embeddings for all chunks
-
----
-
-## Additional Tips
-
-### Best Practices for Debugging
-
-1. **Start with known-good queries** - Test with queries you know should work
-2. **Test incrementally** - Add complexity gradually to isolate issues
-3. **Compare variations** - Try synonyms and rephrasing to understand semantic matching
-4. **Check the source** - Always verify the original CSV data is correct
-5. **Monitor scores** - Track similarity score distributions over time
-
-### Performance Optimization
-
-- Use reasonable `topK` values (5-20 typically sufficient)
-- Set appropriate `threshold` to reduce unnecessary results
-- Cache debug results for repeated queries
-- Monitor `retrievalTimeMs` to identify slow queries
-
-### Integration with Development Workflow
-
-1. Import new CSV files via ingestion API
-2. Test retrieval with `/api/rag-debug`
-3. Verify chunk quality and relevance
-4. Adjust chunking or metadata if needed
-5. Re-import and re-test
-6. Deploy to production once validated
