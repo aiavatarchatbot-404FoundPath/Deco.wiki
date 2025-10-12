@@ -112,17 +112,3 @@ POST /api/rag-debug
   ]
 }
 ```
-
-## Security Considerations
-
-**Public Access Warning**: The `documents` and `file_chunks` tables may contain sensitive information. Ensure:
-- Row-level security (RLS) policies are enabled on Supabase
-- Access is restricted based on user permissions and document visibility settings
-- Embedding generation doesn't expose private data
-- RAG responses respect the same access controls as the source documents
-
-## Related Documentation
-
-- **[Data Model](Data-Model)**: Detailed schema for `documents` and `file_chunks` tables
-- **[System Overview](System-Overview)**: High-level architecture and component interaction
-- **[RAG Debug API](RAG-Debug-API)**: Complete API reference for debugging endpoint
