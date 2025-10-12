@@ -109,11 +109,3 @@ flowchart TD
 - **Environment variables not loading**: Ensure `.env.local` is in the project root and restart the dev server
 
 - **Build errors**: Check Node.js version compatibility and ensure all dependencies are installed
-
-## Next Steps
-
-Once Deco is running locally, explore these guides:
-
-- **[Local Dev Setup](./Local-Dev-Setup)** - Advanced development environment configuration
-- **[Environments & Secrets](./Environments-and-Secrets)** - Managing deployment environments
-- **[Deployments](./Deployments)** - Detailed deployment strategies
