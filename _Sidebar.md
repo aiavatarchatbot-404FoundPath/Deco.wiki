@@ -26,7 +26,6 @@
   - [Changelog](Changelog)
 - **Governance**
   - [Security & Privacy](Security-and-Privacy)
-  - [Accessibility](Accessibility)
   - [Ethical Guidelines](Ethical-Guidelines)
 - **Roadmap**
   - [Future Roadmap](Roadmap)
