@@ -144,4 +144,4 @@ npm run dev
 - No database migrations to run locally
 - Shared development database accessible to all team members
 
-If you need to work with database schemas or migrations, see the [Database Setup](./Database-Setup) page.
+If you need to work with database schemas or migrations, see the [Data Model](./Data-Model) page.
