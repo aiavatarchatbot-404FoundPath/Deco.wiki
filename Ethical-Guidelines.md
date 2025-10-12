@@ -1,8 +1,6 @@
-# Ethical Guidelines
-
 ## Overview
 
-The Deco project is committed to responsible development of AI-powered mental health support tools. These ethical guidelines establish core principles and frameworks to ensure our technology serves users with integrity, safety, and respect for human dignity.
+Our project is committed to responsible development of AI-powered mental health support tools. These ethical guidelines establish core principles and frameworks to ensure our technology serves users with integrity, safety and respect for human dignity.
 
 ## Core Ethical Principles
 
@@ -44,44 +42,7 @@ The Deco project is committed to responsible development of AI-powered mental he
 - [SAMHSA's Trauma-Informed Approach](https://www.samhsa.gov/trauma-violence)
 - [Trauma-Informed Design Toolkit](https://www.designandviolence.org/trauma-informed-design)
 
-### 3. Bias Mitigation Practices
-
-**Foundation**: AI systems can perpetuate and amplify societal biases. Active mitigation is essential.
-
-**Key Areas of Focus**:
-
-#### Data Bias
-- Diverse, representative training datasets
-- Regular audits for demographic representation
-- Documentation of dataset limitations and known biases
-
-#### Algorithmic Bias
-- Fairness metrics across protected characteristics
-- Disparate impact analysis
-- Regular bias testing with diverse user groups
-
-#### Cultural Bias
-- Avoid Western-centric mental health models
-- Include diverse cultural perspectives on wellness
-- Localize content for different cultural contexts
-
-#### Language Bias
-- Test responses across demographics
-- Avoid gendered, ableist, or culturally insensitive language
-- Support multiple languages and dialects
-
-**Testing Framework**:
-- Pre-deployment bias audits
-- Ongoing monitoring of user feedback by demographic
-- A/B testing to identify differential impacts
-- Third-party fairness assessments
-
-**Standards**:
-- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
-- [Algorithmic Justice League Resources](https://www.ajl.org/)
-- [Google's Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/)
-
-### 4. Protection of Minors and Youth
+### 3. Protection of Minors and Youth
 
 **Foundation**: Young users require heightened protections given developmental vulnerabilities.
 
@@ -100,16 +61,9 @@ The Deco project is committed to responsible development of AI-powered mental he
 
 **Legal Compliance**:
 - [COPPA (Children's Online Privacy Protection Act)](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa)
-- [UK Age Appropriate Design Code](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/)
 - [UNICEF Guidelines on AI for Children](https://www.unicef.org/globalinsight/media/2356/file/UNICEF-Global-Insight-policy-guidance-AI-children-2.0-2021.pdf)
 
-**Safeguarding**:
-- Clear reporting mechanisms for concerning content
-- Mandatory reporter training for reviewers
-- Partnerships with child protection organizations
-- Zero tolerance for exploitation or grooming behaviors
-
-### 5. Privacy Rights and Data Protection
+### 4. Privacy Rights and Data Protection
 
 **Foundation**: Mental health data is among the most sensitive personal information. Maximum protection is required.
 
@@ -130,7 +84,6 @@ The Deco project is committed to responsible development of AI-powered mental he
 **Regulatory Compliance**:
 - [GDPR (General Data Protection Regulation)](https://gdpr.eu/)
 - [HIPAA Privacy Rule](https://www.hhs.gov/hipaa/for-professionals/privacy/index.html) (when applicable)
-- [CCPA/CPRA (California Privacy Rights Act)](https://oag.ca.gov/privacy/ccpa)
 - [Australia's Privacy Act](https://www.oaic.gov.au/privacy/the-privacy-act)
 
 **Mental Health Specific**:
@@ -138,7 +91,7 @@ The Deco project is committed to responsible development of AI-powered mental he
 - Strict limitations on data retention for vulnerable users
 - Separate consent for research use of anonymized data
 
-### 6. Transparency and Accountability
+### 5. Transparency and Accountability
 
 **Foundation**: Users deserve to understand how AI systems work and how decisions are made.
 
@@ -156,27 +109,10 @@ The Deco project is committed to responsible development of AI-powered mental he
 - User feedback integration into development
 - Third-party ethical reviews before major releases
 
-**Documentation**:
-- Model cards documenting AI capabilities and limitations
-- Datasheets describing training data characteristics
-- Impact assessments for new features
-- Incident reports and corrective actions
-
 **Standards**:
 - [Partnership on AI Framework](https://partnershiponai.org/)
 - [Montreal Declaration for Responsible AI](https://www.montrealdeclaration-responsibleai.com/)
 - [Singapore Model AI Governance Framework](https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework)
-
-## Implementation Framework
-
-### Ethics Review Process
-
-1. **Pre-Development**: Ethics assessment of proposed features
-2. **Development**: Integrated ethics checkpoints in sprint cycles
-3. **Testing**: Dedicated ethics testing with diverse user groups
-4. **Pre-Launch**: Comprehensive ethics audit
-5. **Post-Launch**: Ongoing monitoring and user feedback analysis
-6. **Iteration**: Regular updates based on learnings and incidents
 
 ### Crisis Response Protocol
 
@@ -186,14 +122,6 @@ When users indicate immediate danger:
 3. Log incident for human review (with privacy protections)
 4. Follow up with safety check when appropriate
 5. Review and improve detection mechanisms
-
-### Stakeholder Engagement
-
-- **Mental Health Professionals**: Regular consultation and advisory role
-- **Users with Lived Experience**: Co-design and testing participation
-- **Ethics Experts**: External review and guidance
-- **Privacy Advocates**: Data protection audits
-- **Marginalized Communities**: Specific outreach for inclusive design
 
 ## Key Resources and Further Reading
 
@@ -209,7 +137,7 @@ When users indicate immediate danger:
 - [Mind and Tech Ethics Resources](https://www.mind.org.uk/)
 
 ### Fairness and Bias
-- [Fairness, Accountability, and Transparency in ML (FAT/ML)](https://www.fatml.org/)
+- [Fairness, Accountability and Transparency in ML (FAT/ML)](https://www.fatml.org/)
 - [AI Now Institute Research](https://ainowinstitute.org/)
 - [Data & Society Research Institute](https://datasociety.net/)
 
@@ -222,35 +150,3 @@ When users indicate immediate danger:
 - [SAMHSA Trauma Resources](https://www.samhsa.gov/trauma-violence)
 - [National Child Traumatic Stress Network](https://www.nctsn.org/)
 - [Trauma-Informed Care Project](https://www.traumainformedcare.chcs.org/)
-
-## Reporting Ethical Concerns
-
-If you identify ethical issues or concerns with Deco:
-
-1. **Open an Issue**: Use GitHub Issues with the `ethics` label
-2. **Contact Maintainers**: Reach out directly for sensitive matters
-3. **Anonymous Reporting**: [Create anonymous feedback form link]
-4. **External Review**: Contact our ethics advisory board
-
-All reports are taken seriously and reviewed promptly.
-
-## Living Document
-
-These guidelines are a living document that evolves with:
-- New research and evidence
-- User feedback and experiences
-- Regulatory changes
-- Technological capabilities
-- Community input
-
-We commit to regular review and updates, with major revisions documented in the page history.
-
----
-
-**Last Updated**: October 2025  
-**Next Review**: April 2026
-
-**See Also**:
-- [Security & Privacy](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/Security-and-Privacy)
-- [Accessibility](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/Accessibility)
-- [Contributing Guidelines](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/CONTRIBUTING)
