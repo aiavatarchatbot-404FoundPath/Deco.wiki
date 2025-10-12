@@ -1,4 +1,3 @@
-# Frontend Avatar Builder
 ## High-Level Purpose
 The Frontend Avatar Builder lets users create, customize, and preview 3D avatars using Ready Player Me integration for use in chat interactions. This component provides a comprehensive avatar creation experience with real-time 3D rendering and seamless integration with the chat system.
 ## Key Features
@@ -80,26 +79,11 @@ graph LR
 - **Delete Options**: Users can remove saved avatars
 - **Export Features**: Avatar configuration export capabilities
 - **Privacy Settings**: Granular control over avatar visibility
-## Best Practices & Tips
-### Photo Upload Specifications
-- **Recommended Resolution**: 512x512 pixels minimum
-- **File Formats**: JPG, PNG, WebP supported
-- **File Size**: Maximum 5MB per image
-- **Aspect Ratio**: Square format preferred for best results
-### Browser Support
-- **Modern Browsers**: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
-- **WebGL Support**: Required for 3D rendering
-- **Hardware Acceleration**: Recommended for smooth performance
 ### Troubleshooting
 - **Avatar Reset**: "Reset to Default" button for quick restoration
 - **Cache Clearing**: Browser cache refresh for update issues
 - **Performance**: Reduce preview quality on slower devices
 - **Compatibility**: Fallback options for unsupported browsers
-### Development Tips
-- **Component Testing**: Unit tests for all customization components
-- **Performance Monitoring**: Track 3D rendering performance
-- **Error Handling**: Graceful degradation for API failures
-- **Accessibility Testing**: Regular a11y audits and testing
 ## Technical Implementation Notes
 ### Frontend Stack
 - **React**: Component-based UI architecture
@@ -110,13 +94,3 @@ graph LR
 - **Local State**: Component-level avatar configuration
 - **Session Storage**: Temporary avatar data persistence
 - **API Integration**: Synchronization with backend services
-### Performance Considerations
-- **Lazy Loading**: On-demand asset loading
-- **Texture Optimization**: Compressed textures for faster loading
-- **Memory Management**: Proper cleanup of 3D resources
-- **Progressive Enhancement**: Core functionality without 3D support
----
-**Related Pages:**
-- [API Avatars](API-Avatars) - Backend avatar management
-- [Data Model](Data-Model) - Database schema and relationships
-- [Chat Interface](Chat-Interface) - Avatar integration in chat
