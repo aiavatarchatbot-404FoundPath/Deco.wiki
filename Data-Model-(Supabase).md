@@ -1,5 +1,3 @@
-# Data Model (Supabase)
-
 ## Overview
 
 We use **Supabase** as its managed backend-as-a-service platform, providing:
@@ -319,8 +317,6 @@ The following tables have RLS **disabled** for operational reasons:
 
 - **latest_temporary_avatar (view)**: Derived from temporary_avatars but marked unrestricted. Security should be enforced at the application layer.
 
-**Recommendation**: Audit these tables regularly for sensitive data. Consider adding application-level access controls if needed.
-
 ---
 
 ## Realtime Subscriptions
@@ -376,22 +372,8 @@ Storage buckets use separate RLS-like policies:
 
 ---
 
-## Cross-References
-
-For more context on how this data model integrates with the rest of Deco:
+For more context on how this data model integrates with the rest of app:
 
 - **[[System Overview]]**: Architectural overview of the entire Deco system
 - **[[RAG Pipeline]]**: How documents and file_chunks are used for retrieval-augmented generation
 - **[[Safety Pipeline]]**: Content moderation and filtering applied to messages
-
----
-
-## Future Enhancements
-
-Potential improvements to the data model:
-
-1. Add `vector` extension indexes on file_chunks for faster similarity search
-2. Implement soft deletes (deleted_at column) for conversations and messages
-3. Add audit logging table for compliance
-4. Consider partitioning messages table by conversation or date for scalability
-5. Add message reactions/threading tables for richer chat features
