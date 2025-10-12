@@ -1,5 +1,3 @@
-# Safety & Risk Detection Pipeline
-
 ## Overview
 
 The Safety & Risk Detection Pipeline is a proactive content monitoring system designed to identify, assess, and respond to potentially harmful or distressing content in user interactions. This pipeline serves as a critical safeguard in our ethical chatbot operations, ensuring vulnerable users receive appropriate support while maintaining a safe conversational environment for all users.
@@ -133,7 +131,6 @@ The CARE framework guides our empathetic response approach:
 **Specialized Support:**
 - **Kids Helpline:** 1800 55 1800 (Ages 5-25)
 - **13YARN:** 13 92 76 (Aboriginal & Torres Strait Islander)
-- **QLife:** 1800 184 527 (LGBTIQA+)
 - **1300 MH CALL:** 1300 64 22 55 (Queensland mental health)
 
 **Professional Services:**
@@ -194,26 +191,6 @@ EXPLORE: "There are people who specialize in helping during these exact moments.
 | Low | Weekly | Automated reporting | Pattern recognition + user journey |
 | None | Monthly | System performance review | False positive analysis |
 
-### Logging & Audit Requirements
-
-**Message Logging:**
-- Timestamp and user identifier
-- Risk classification and confidence score
-- Response type and resources provided
-- Escalation actions taken
-- User engagement with resources (if trackable)
-
-**Data Retention:**
-- High-risk interactions: 7 years (legal compliance)
-- Standard risk assessments: 2 years
-- System performance metrics: Indefinite (anonymized)
-
-**Audit Access:**
-- Safety team: Full access to flagged content
-- Clinical supervisors: High and acute risk cases
-- System administrators: Performance and technical logs only
-- External auditors: De-identified trend data
-
 ## Security & Ethics Framework
 
 ### Privacy Protection
@@ -256,26 +233,7 @@ Safety pipeline integrates with several data model components:
 ## Performance Metrics
 
 ### Success Indicators
-- **Response time:** 95% of high-risk cases escalated within SLA
+- **Response time:** 95% of high risk cases escalated within SLA
 - **False positive rate:** <5% of interventions deemed inappropriate
-- **User engagement:** 70%+ of at-risk users engage with provided resources
+- **User engagement:** 70%+ of at risk users engage with provided resources
 - **Outcome tracking:** Follow-up surveys show 80%+ satisfaction with support
-
-### Continuous Improvement
-- **Monthly classifier retraining** with new conversation data
-- **Quarterly resource effectiveness review**
-- **Annual external safety audit**
-- **Ongoing staff training** on crisis intervention best practices
-
-## Related Documentation
-
-- [Ethical Guidelines](Ethical-Guidelines) - Framework for responsible AI development
-- [System Overview](System-Overview) - High-level architecture and component interactions
-- [Data Model](Data-Model) - Database schema including mood_checkins and safety tables
-- [Chat API](API-Chat) - Technical implementation of safety checks in chat flow
-- [Security & Privacy](Security-and-Privacy) - Comprehensive security framework
-- [Troubleshooting](Troubleshooting) - Common safety pipeline issues and solutions
-
----
-
-*This pipeline is designed to save lives while respecting user privacy and autonomy. Regular review and updates ensure we maintain the highest standards of care and effectiveness.*
