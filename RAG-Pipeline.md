@@ -1,5 +1,3 @@
-# RAG Pipeline
-
 ## Introduction
 
 **RAG (Retrieval-Augmented Generation)** grounds AI answers in facts by injecting context from relevant documents. Instead of relying solely on the model's pre-trained knowledge, the RAG pipeline dynamically retrieves semantically similar document chunks and includes them in the prompt, ensuring responses are accurate, up-to-date and traceable to source material.
