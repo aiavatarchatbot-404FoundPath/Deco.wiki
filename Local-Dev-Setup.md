@@ -145,11 +145,3 @@ npm run dev
 - Shared development database accessible to all team members
 
 If you need to work with database schemas or migrations, see the [Database Setup](./Database-Setup) page.
-
-## Next Steps
-
-Once your local development environment is running successfully:
-
-- **[Environments & Secrets](./Environments-&-Secrets)** - Learn about environment configuration across different deployment stages
-- **[Deployments](./Deployments)** - Understand how to deploy your changes to staging and production
-- **[Troubleshooting](./Troubleshooting)** - Deep dive into more complex issues and solutions
