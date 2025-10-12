@@ -1,6 +1,6 @@
 ## Overview
 
-**Vercel** is the deployment platform for Deco. Every push or pull request automatically triggers a deployment pipeline using Vercel’s CI/CD, handling both frontend and API routes—no manual server needed.
+**Vercel** is the deployment platform for Deco. Every push or pull request automatically triggers a deployment pipeline using Vercel’s CI/CD, handling both frontend and API routes, no manual server needed.
 
 ***
 
