@@ -1,5 +1,3 @@
-# System Overview
-
 ## High-Level Architecture
 
 The following diagram illustrates the core data flow through the AI Avatar Chatbot's system:
