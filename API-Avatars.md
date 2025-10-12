@@ -1,5 +1,3 @@
-# Avatar API
-
 ## High-Level Overview
 
 Avatars represent a user's digital identity in the Deco system. They can be created in two modes:
@@ -225,35 +223,6 @@ CREATE TABLE avatars (
 - One persistent avatar per `userId` (can be updated)
 - Ready Player Me URLs must be valid and accessible
 - Thumbnail URLs are optional but recommended
-
----
-
-## Storage and Privacy
-
-### Ready Player Me Integration
-- **3D Model URL**: Points to Ready Player Me CDN (`.glb` format)
-- **Thumbnail URL**: PNG preview image, also hosted by Ready Player Me
-- **URL Persistence**: URLs remain valid after promotion
-- **No Re-upload Required**: Same URLs used for temp and persistent avatars
-
-### Privacy Considerations
-- **No Persistent Storage Until Account Creation**: Temporary avatars are session-scoped and auto-expire
-- **User-Controlled Promotion**: Users explicitly choose to create an account and promote their avatar
-- **Data Minimization**: Only avatar configuration and necessary metadata are stored
-- **Right to Deletion**: Users can delete their persistent avatar at any time via authenticated DELETE endpoint
-- **Compliance**: Conforms to GDPR, CCPA, and privacy-by-design principles
-- **Session Expiry**: Temporary data automatically removed after inactivity period
-
----
-
-## Cross-References
-
-- **[Data Model](Data-Model)**: Full database schema including avatar tables
-- **[Avatar Builder UI](Avatar-Builder-UI)**: Frontend component for avatar creation
-- **[System Overview](System-Overview)**: Architecture and service interactions
-- **[Conversations API](API-Conversations)**: How avatars link to chat conversations
-- **[Authentication Flow](Authentication-Flow)**: User account creation and session management
-- **[Ready Player Me Integration](Ready-Player-Me)**: Details on 3D avatar generation
 
 ---
 
