@@ -1,4 +1,3 @@
-# Environments and Secrets
 ## Introduction
 This page provides guidance on managing environment variables and secrets for this project. Proper configuration of environment variables is very important for both local development and production deployments. This page covers how to securely store API keys and other sensitive configuration data while keeping your application secure across different environments.
 
