@@ -2,7 +2,7 @@
 
 ## Overview
 
-In Deco, a **conversation** represents a chat session between one or more users. Each conversation can be a direct message thread, a group chat, or a multi-user discussion. Conversations track ownership (who created them), participants (who has access), and messages (the actual content exchanged). The Conversations API provides endpoints to create, manage, and query conversations while enforcing proper access control and ownership tracking.
+In our project, a **conversation** represents a chat session between one or more users. Each conversation can be a direct message thread, a group chat, or a multi-user discussion. Conversations track ownership (who created them), participants (who has access) and messages (the actual content exchanged). The Conversations API provides endpoints to create, manage and query conversations while enforcing proper access control and ownership tracking.
 
 Key concepts:
 - **Ownership**: Each conversation has a creator and tracks which user owns messages
@@ -70,29 +70,6 @@ Authorization: Bearer <user-token>
 
 **Note**: Requires user authentication. Returns conversation metadata including title, ownership, timestamps, and participant count.
 
-### Rename a Conversation
-
-**POST** `/api/conversations/:id/rename`
-
-**Payload:**
-```json
-{
-  "title": "Updated Chat Title"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "conversation": {
-    "id": "conv-uuid-123",
-    "title": "Updated Chat Title"
-  }
-}
-```
-
-**Note**: Allows authorized users to update the conversation title. Access is controlled by RLS policies.
 
 ## Sequence Diagram
 
@@ -120,12 +97,6 @@ sequenceDiagram
 - **Creator**: The user who initiated the conversation is recorded in the `created_by` field
 - **Messages**: Each message within a conversation tracks its author via `created_by`
 - **Participants**: In group conversations, all participants have access but only the creator has owner privileges
-
-### Multi-user (Group) Conversations
-
-- Group conversations can have multiple participants tracked in the `conversation_participants` table
-- Each participant has read access to all messages in the conversation
-- Ownership doesn't prevent other users from participating, but may control rename/delete permissions
 
 ### Access Permissions & Policies
 
@@ -175,9 +146,3 @@ RLS policies ensure:
 - Users can only access conversations they created or were invited to
 - Service-role operations bypass restrictions for system tasks
 - Anonymous users have limited temporary access before authentication
-
-## See Also
-
-- **[Data Model](#)** - Detailed schema for conversations table
-- **[System Overview](#)** - Architecture and design principles
-- **[Chat API](#)** - Message-level API endpoints and real-time features
