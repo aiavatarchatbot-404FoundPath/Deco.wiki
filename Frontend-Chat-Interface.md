@@ -1,7 +1,5 @@
-# Frontend Chat Interface
-
 ## High-Level Summary
-The real-time chat UI connects users, avatars, and AI with integrated safety pipeline. It provides a seamless, secure, and responsive interface for conversations that prioritize user well-being.
+The real-time chat UI connects users, avatars and AI with integrated safety pipeline. It provides a seamless, secure and responsive interface for conversations that prioritize user well-being.
 
 ## Features
 
@@ -48,41 +46,3 @@ graph LR
 * **RAG Pipeline** – Context-aware AI responses with retrieval augmentation
 * **mood_checkins** – Emotional state tracking and assessment
 * **avatars** – Avatar selection and personality integration
-
-## Privacy & Security
-
-**Privacy Note:** Conversations are private to the user and authorized participants only. All mood data, messages, and safety escalations are logged with Row-Level Security (RLS) policies to ensure data protection and compliance.
-
-## Best Practices
-
-### Keyboard Support
-* **Enter** – Send message
-* **Shift+Enter** – New line in message
-* **Tab** – Navigate between interface elements
-* **Esc** – Close modals or cancel actions
-
-### Accessibility Tips
-* Ensure all interactive elements have proper ARIA labels
-* Maintain sufficient color contrast ratios (WCAG AA minimum)
-* Provide text alternatives for all visual content
-* Support screen readers with semantic HTML
-* Enable keyboard-only navigation throughout the interface
-
-### Mobile Responsiveness
-* Test on various screen sizes and orientations
-* Ensure touch targets are at least 44x44px
-* Optimize for one-handed use when possible
-* Handle virtual keyboard appearance gracefully
-
-### Data Export & Safety
-* Provide users with conversation export functionality
-* Implement automatic session backups
-* Ensure compliance with data retention policies
-* Maintain audit logs for safety escalations
-
-## Related Documentation
-
-* [API Chat](API-Chat) – Backend chat API specifications
-* [Safety Pipeline](Safety-Pipeline) – Risk detection and intervention system
-* [Data Model](Data-Model) – Database schema and relationships
-* [Avatar Builder](Avatar-Builder) – Avatar creation and customization
