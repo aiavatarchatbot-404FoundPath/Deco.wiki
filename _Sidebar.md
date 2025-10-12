@@ -22,7 +22,6 @@
 - **Operations**
   - [Deployments (Vercel)](Deployments)
   - [Troubleshooting](Troubleshooting)
-  - [Release Notes](Release-Notes)
 - **Governance**
   - [Security & Privacy](Security-and-Privacy)
   - [Ethical Guidelines](Ethical-Guidelines)
