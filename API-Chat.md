@@ -1,5 +1,3 @@
-# Chat API
-
 This page documents the Chat API endpoint, which handles real-time messaging between users and AI avatars. The Chat API integrates with the [Data Model (Supabase)](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/Data-Model) for conversation persistence and the [Safety & Risk Pipeline](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/Safety-and-Risk-Pipeline) for content moderation.
 
 ## Endpoint Overview
@@ -142,11 +140,6 @@ The Chat API implements comprehensive error handling for various scenarios:
 | `RATE_LIMIT_EXCEEDED` | 429 | Too many requests | Wait before retrying (see Retry-After header) |
 | `INTERNAL_ERROR` | 500 | Server-side processing error | Retry request or contact support |
 
-### Rate Limiting
-
-- **Default Limit:** 60 requests per minute per user
-- **Burst Limit:** 10 requests per second
-- **Headers:** `X-RateLimit-Remaining`, `X-RateLimit-Reset`
 
 ## Integration with Other Components
 
@@ -172,25 +165,3 @@ All chat interactions are processed through the [Safety & Risk Pipeline](https:/
 - **[Avatars (Temp/Promote)](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/API-Avatars)** - Avatar creation and configuration
 - **[RAG Debug](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/API-RAG-Debug)** - Debug retrieval-augmented generation
 - **[CSV Ingestion & Backfill](https://github.com/aiavatarchatbot-404FoundPath/Deco/wiki/API-Ingest-and-Backfill)** - Bulk data operations
-
-## Best Practices
-
-1. **Always include conversationId** - Maintains context across messages
-2. **Handle safety violations gracefully** - Provide user-friendly error messages
-3. **Implement retry logic** - Use exponential backoff for transient errors
-4. **Cache conversation context** - Reduces database queries and improves latency
-5. **Monitor rate limits** - Track remaining quota to avoid disruptions
-
-## Testing
-
-Example cURL request:
-
-```bash
-curl -X POST https://your-domain.com/api/chat \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_TOKEN" \
-  -d '{
-    "conversationId": "550e8400-e29b-41d4-a716-446655440000",
-    "userMessage": "Hello, how are you?"
-  }'
-```
