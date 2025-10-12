@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ### Avatars Don’t Load
 - **Symptom:** blank panel or missing model.
 - **Checks:**
