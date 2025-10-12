@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**RAG (Retrieval-Augmented Generation)** grounds AI answers in facts by injecting context from relevant documents. Instead of relying solely on the model's pre-trained knowledge, the RAG pipeline dynamically retrieves semantically similar document chunks and includes them in the prompt, ensuring responses are accurate, up-to-date, and traceable to source material.
+**RAG (Retrieval-Augmented Generation)** grounds AI answers in facts by injecting context from relevant documents. Instead of relying solely on the model's pre-trained knowledge, the RAG pipeline dynamically retrieves semantically similar document chunks and includes them in the prompt, ensuring responses are accurate, up-to-date and traceable to source material.
 
 ## Architecture Flow
 
@@ -70,7 +70,7 @@ The core data structure for RAG:
 ### Embeddings
 - **Model**: OpenAI text-embedding-3-small (1536 dimensions)
 - **Storage**: PostgreSQL with pgvector extension
-- **Indexing**: HNSW or IVFFlat index on the vector column for fast approximate nearest neighbor search
+- **Indexing**: HNSW(graph) or IVFFlat (clustered) index on the vector column for fast approximate nearest neighbour search
 
 ### RPCs (Remote Procedure Calls)
 - **`match_file_chunks(query_embedding, match_threshold, match_count)`**:
@@ -117,57 +117,14 @@ POST /api/rag-debug
 
 ## Security Considerations
 
-⚠️ **Public Access Warning**: The `documents` and `file_chunks` tables may contain sensitive information. Ensure:
+**Public Access Warning**: The `documents` and `file_chunks` tables may contain sensitive information. Ensure:
 - Row-level security (RLS) policies are enabled on Supabase
 - Access is restricted based on user permissions and document visibility settings
 - Embedding generation doesn't expose private data
 - RAG responses respect the same access controls as the source documents
-
-**Best Practices**:
-- Filter chunks based on user permissions before retrieval
-- Implement audit logging for sensitive document access
-- Consider data classification tags in metadata
 
 ## Related Documentation
 
 - **[Data Model](Data-Model)**: Detailed schema for `documents` and `file_chunks` tables
 - **[System Overview](System-Overview)**: High-level architecture and component interaction
 - **[RAG Debug API](RAG-Debug-API)**: Complete API reference for debugging endpoint
-
-## Future Improvements
-
-Potential enhancements to consider:
-
-### Enhanced Reranking
-- **Current**: Simple cosine similarity
-- **Future**: Two-stage retrieval with cross-encoder reranking
-- **Benefit**: More accurate relevance scoring, especially for complex queries
-
-### Filter Policies
-- **Current**: Basic permission checks
-- **Future**: Fine-grained filters (date ranges, document types, user tags)
-- **Benefit**: More targeted retrieval, reduced noise
-
-### Chunk Summarization
-- **Current**: Raw chunk text injected
-- **Future**: Dynamically summarize long chunks to save tokens
-- **Benefit**: Fit more context within token limits
-
-### Hybrid Search
-- **Current**: Pure vector similarity
-- **Future**: Combine vector search with keyword/BM25 search
-- **Benefit**: Better handling of exact matches and rare terms
-
-### Citation Tracking
-- **Current**: Basic metadata in chunks
-- **Future**: Automatic inline citations with source links in responses
-- **Benefit**: Improved transparency and verifiability
-
-### Adaptive Context Window
-- **Current**: Fixed K chunks
-- **Future**: Dynamically adjust number of chunks based on query complexity and available budget
-- **Benefit**: Optimized token usage and cost efficiency
-
----
-
-*Last updated: October 2025*
