@@ -1,5 +1,3 @@
-# Local Dev Setup
-
 This guide covers how to set up, run and debug the AI Avatar chatbot app locally on your development machine.
 
 ## Prerequisites
