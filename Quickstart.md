@@ -21,10 +21,9 @@ cd Deco
 ```bash
 # Using npm
 npm install
-```
 # Using --force if any dependency issues
 npm install --force
-
+```
 ### 3. Configure Environment Variables
 
 Copy the example environment file:
