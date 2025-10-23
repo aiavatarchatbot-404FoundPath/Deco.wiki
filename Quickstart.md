@@ -13,7 +13,7 @@ Before you begin, ensure you have:
 
 ```bash
 git clone https://github.com/aiavatarchatbot-404FoundPath/Deco.git
-cd Deco
+cd chatbot-app
 ```
 
 ### 2. Install Dependencies
